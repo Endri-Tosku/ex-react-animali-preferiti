@@ -20,18 +20,28 @@
 
         const ReactApp = () => {
 
-            const animali = ["Cane", "Gatto", "Coniglio"];
+            const [animals, setAnimals] = useState([]);
+            const animalsChoices = ["Cane", "Gatto", "Pappagallo", "Cavallo", "Panda"];
+
+            const addAnimal = () => {
+                const randomIndex = Math.floor(Math.random() * animalsChoices.length);
+                const nuovoAnimale = animalsChoices[randomIndex];
+                setAnimals([...animals, nuovoAnimale]);
+            };
 
             return (
-                <details>
-                    <summary>Animali</summary>
-                    <h2>La mia lista di animali preferiti:</h2>
-                    <ul>
-                        {animali.map((animale, index) => (
-                            <li key={index}>{animale}</li>
-                        ))}
-                    </ul>
-                </details>
+                <>
+                    <button onClick={addAnimal}>Aggiungi Animale</button>
+                    <details>
+                        <summary>Animali</summary>
+                        <h2>La mia lista di animali preferiti:</h2>
+                        <ul>
+                            {animals.map((animale, index) => (
+                                <li key={index}>{animale}</li>
+                            ))}
+                        </ul>
+                    </details>
+                </>
             );
         };
 
