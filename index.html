@@ -7,6 +7,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>I miei animali Preferiti</title>
     <link rel="stylesheet" href="style.css">
+
+    <!--  React e Babel per lo sviluppo in React -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Il nostro script React -->
+    <script type="text/babel">
+
+        const { useState } = React;
+
+        const ReactApp = () => {
+
+            const animali = ["Cane", "Gatto", "Coniglio"];
+
+            return (
+                <details>
+                    <summary>Animali</summary>
+                    <h2>La mia lista di animali preferiti:</h2>
+                    <ul>
+                        {animali.map((animale, index) => (
+                            <li key={index}>{animale}</li>
+                        ))}
+                    </ul>
+                </details>
+            );
+        };
+
+        const root = ReactDOM.createRoot(
+            document.querySelector(".lista-animali")
+        );
+
+        root.render(<ReactApp />);
+    </script>
+
 </head>
 
 <body>
