@@ -18,20 +18,65 @@
 
         const { useState } = React;
 
+        // Componente Modal per la conferma dell'aggiunta di un animale
+        function Modal({
+            title,
+            content,
+            show = false,
+            onClose = () => { },
+            onConfirm = () => { }
+        }) {
+            return show && ReactDOM.createPortal(
+                <div className="modal-container">
+                    <div className="modal">
+                        <h2>{title}</h2>
+                        <p>{content}</p>
+                        <button onClick={onConfirm}>Conferma</button>
+                        <button onClick={onClose}>Annulla</button>
+                    </div>
+                </div>,
+                document.body
+            )
+        }
+
+        // Componente principale dell'applicazione
         const ReactApp = () => {
 
+            // Stato per la lista degli animali
             const [animals, setAnimals] = useState([]);
+
+            // Stato per la visibilità del modal
+            const [showModal, setShowModal] = useState(false);
+
             const animalsChoices = ["Cane", "Gatto", "Pappagallo", "Cavallo", "Panda"];
 
+            // Funzione per aggiungere un animale casuale alla lista
             const addAnimal = () => {
+
                 const randomIndex = Math.floor(Math.random() * animalsChoices.length);
+
                 const nuovoAnimale = animalsChoices[randomIndex];
+
                 setAnimals([...animals, nuovoAnimale]);
+
+                // Chiudiamo il modal dopo aver aggiunto l'animale
+                setShowModal(false);
             };
 
             return (
                 <>
-                    <button onClick={addAnimal}>Aggiungi Animale</button>
+                    <button onClick={() => setShowModal(true)}>
+                        Aggiungi Animale
+                    </button>
+
+                    <Modal
+                        title="Aggiungi Animale"
+                        content="Vuoi aggiungere un animale casuale?"
+                        show={showModal}
+                        onClose={() => setShowModal(false)}
+                        onConfirm={addAnimal}
+                    />
+
                     <details>
                         <summary>Animali</summary>
                         <h2>La mia lista di animali preferiti:</h2>
